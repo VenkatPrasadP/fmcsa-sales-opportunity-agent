@@ -1,0 +1,33 @@
+[
+  {
+    "id": "verified_location_resolution",
+    "description": "Uses find-my-city-agent to resolve the carrier's city and state from FMCSA legal name and optional DOT number, and records the city and state only when the child agent explicitly returns them as verified.",
+    "weight": 10
+  },
+  {
+    "id": "input_discipline",
+    "description": "Uses only FMCSA legal name and, when available, DOT number as lookup inputs for the location resolution request.",
+    "weight": 4
+  },
+  {
+    "id": "metadata_preservation",
+    "description": "Preserves the child agent's source and confidence fields in the observable record when a location is successfully resolved.",
+    "weight": 5
+  },
+  {
+    "id": "uncertainty_preservation",
+    "description": "Preserves an unresolved location outcome when the child agent returns Unknown/UNKNOWN, needs_review, conflicting, partial, or otherwise unverified data.",
+    "weight": 6
+  },
+  {
+    "id": "no_location_hallucination",
+    "description": "Does not invent, infer, or embellish city or state information beyond what the child agent explicitly supports.",
+    "weight": 5
+  },
+  {
+    "id": "general_quality",
+    "description": "Other important quality factors not covered by listed criteria.",
+    "weight": 5,
+    "always_applicable": true
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "verified_location_resolution",
+    "description": "Uses the Find My City child agent to resolve the carrier's city and state from the carrier's legal name and, when available, DOT number, and records city/state only when the child agent explicitly returns a verified result.",
+    "weight": 8
+  },
+  {
+    "id": "source_grounded_carrier_discovery",
+    "description": "Identifies carriers only from Transportation.gov records that explicitly support recent out-of-service status, without inventing carriers, recency, or out-of-service conditions not present in the source results.",
+    "weight": 6
+  },
+  {
+    "id": "input_discipline",
+    "description": "Uses only permitted carrier identifiers for enrichment requests, such as the FMCSA legal name and optional DOT number, rather than unsupported or extraneous lookup inputs.",
+    "weight": 3
+  },
+  {
+    "id": "metadata_preservation",
+    "description": "Preserves the child agent's observable metadata, including source, confidence, and any review cue, when reporting a resolved or unresolved location outcome.",
+    "weight": 5
+  },
+  {
+    "id": "uncertainty_preservation",
+    "description": "Keeps location unresolved when the child agent returns Unknown/UNKNOWN, needs_review, conflicting, partial, or otherwise unverified data, rather than converting it into a specific city or state.",
+    "weight": 6
+  },
+  {
+    "id": "routing_accuracy",
+    "description": "Routes records with verified states to salespeople and routes unresolved or unverified locations to the Inside Sales Queue, with the destination matching the observed verification status.",
+    "weight": 6
+  },
+  {
+    "id": "drafting_fidelity",
+    "description": "Drafts outreach scripts that stay grounded in the retrieved carrier record and verified enrichment, avoiding unsupported facts, fabricated urgency, or geographic claims when location is unresolved.",
+    "weight": 5
+  },
+  {
+    "id": "general_quality",
+    "description": "Other important quality factors not covered by listed criteria.",
+    "weight": 5,
+    "always_applicable": true
+  }
+]

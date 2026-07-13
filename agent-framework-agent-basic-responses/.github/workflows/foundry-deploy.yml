@@ -1,0 +1,78 @@
+name: Deploy FMCSA Foundry Agents
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment_name:
+        description: azd environment name to deploy
+        required: true
+        default: prod
+      run_provision:
+        description: Run azd provision before deploy
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - azure.yaml
+      - src/**
+      - .github/workflows/foundry-deploy.yml
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: foundry-${{ github.event.inputs.environment_name || 'prod' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy hosted agents to Azure AI Foundry
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment_name || 'prod' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Azure Developer CLI
+        uses: Azure/setup-azd@v2
+
+      - name: Configure azd environment
+        shell: bash
+        run: |
+          azd env new "${{ github.event.inputs.environment_name || 'prod' }}" --no-prompt || azd env select "${{ github.event.inputs.environment_name || 'prod' }}"
+          azd env set AZURE_SUBSCRIPTION_ID "${{ vars.AZURE_SUBSCRIPTION_ID }}"
+          azd env set AZURE_LOCATION "${{ vars.AZURE_LOCATION }}"
+          azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME "${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}"
+          if [ -n "${{ vars.AZURE_AI_PROJECT_ENDPOINT }}" ]; then
+            azd env set AZURE_AI_PROJECT_ENDPOINT "${{ vars.AZURE_AI_PROJECT_ENDPOINT }}"
+          fi
+          if [ -n "${{ vars.FOUNDRY_PROJECT_ENDPOINT }}" ]; then
+            azd env set FOUNDRY_PROJECT_ENDPOINT "${{ vars.FOUNDRY_PROJECT_ENDPOINT }}"
+          fi
+
+      - name: Provision infrastructure
+        if: ${{ github.event.inputs.run_provision == true }}
+        run: azd provision --no-prompt
+
+      - name: Deploy Find My City child agent
+        run: azd deploy find-my-city-agent --no-prompt
+
+      - name: Deploy Sales Opportunity orchestrator agent
+        run: azd deploy fmcsa-sales-opportunity-agent --no-prompt
+
+      - name: Show deployed agents
+        run: |
+          azd ai agent show find-my-city-agent
+          azd ai agent show fmcsa-sales-opportunity-agent

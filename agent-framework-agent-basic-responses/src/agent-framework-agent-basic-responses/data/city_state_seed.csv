@@ -1,0 +1,6 @@
+dot_number,legal_name,city,state,source,confidence
+2048090,JACKSONS COMPLETE LLC,Fresno,CA,city_state_seed.csv,0.91
+2386158,CONCRETE STRUCTURES LLC,Houston,TX,city_state_seed.csv,0.91
+2406137,AZUL TRUCKING LLC,Miami,FL,city_state_seed.csv,0.91
+2550433,OVERSIZE LLC,Buffalo,NY,city_state_seed.csv,0.91
+2627244,SOLOW UNITED LLC,Chicago,IL,city_state_seed.csv,0.91

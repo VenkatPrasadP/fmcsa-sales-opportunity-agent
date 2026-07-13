@@ -1,0 +1,8 @@
+{
+  "CA": {"name": "Ava Chen", "email": "ava.chen@example.com", "region": "West"},
+  "TX": {"name": "Marco Ruiz", "email": "marco.ruiz@example.com", "region": "South Central"},
+  "FL": {"name": "Jordan Patel", "email": "jordan.patel@example.com", "region": "Southeast"},
+  "NY": {"name": "Mina Thompson", "email": "mina.thompson@example.com", "region": "Northeast"},
+  "IL": {"name": "Eli Walker", "email": "eli.walker@example.com", "region": "Midwest"},
+  "UNKNOWN": {"name": "Inside Sales Queue", "email": "inside-sales@example.com", "region": "Triage"}
+}

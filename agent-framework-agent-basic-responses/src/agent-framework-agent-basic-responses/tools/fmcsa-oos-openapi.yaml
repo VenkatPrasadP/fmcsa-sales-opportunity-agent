@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: FMCSA Out-of-Service Notifications
+  version: 1.0.0
+  description: >
+    HTTP/REST connector for recently posted FMCSA out-of-service carrier
+    notifications from Transportation.gov Socrata API.
+servers:
+  - url: https://data.transportation.gov
+security: []
+paths:
+  /resource/p2mt-9ige.json:
+    get:
+      security: []
+      operationId: getRecentOutOfServiceCarriers
+      summary: Get recent FMCSA out-of-service carrier records
+      description: >
+        Fetches recently posted FMCSA out-of-service carrier records. The
+        response includes DOT number, legal name, DBA name, OOS date, OOS
+        reason, status, and rescind date. The OOS dataset does not expose
+        verified city/state fields.
+      parameters:
+        - name: $limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 25
+            default: 5
+          description: Maximum number of records to return.
+        - name: $order
+          in: query
+          required: false
+          schema:
+            type: string
+            default: oos_date DESC
+          description: Socrata order clause. Use "oos_date DESC" for newest records first.
+        - name: $select
+          in: query
+          required: false
+          schema:
+            type: string
+            default: dot_number,legal_name,dba_name,oos_date,oos_reason,status,rescind_date
+          description: Socrata select clause limiting response fields.
+      responses:
+        "200":
+          description: A list of FMCSA out-of-service carrier records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: true
+                  properties:
+                    dot_number:
+                      type: string
+                    legal_name:
+                      type: string
+                    dba_name:
+                      type: string
+                      nullable: true
+                    oos_date:
+                      type: string
+                      description: Out-of-service order date.
+                    oos_reason:
+                      type: string
+                    status:
+                      type: string
+                    rescind_date:
+                      type: string
+                      nullable: true

@@ -1,0 +1,1 @@
+FMCSA sales opportunity agent that finds recent out-of-service carriers from Transportation.gov, enriches city/state through a Find My City child agent, routes verified states to salespeople, sends unresolved locations to Inside Sales Queue, and drafts outreach scripts without inventing data.

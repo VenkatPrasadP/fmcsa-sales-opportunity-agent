@@ -1,0 +1,109 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "get FMCSA out-of-service carrier data",
+    "description": "Retrieves recently posted FMCSA out-of-service carrier records from the Transportation.gov Socrata API.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://data.transportation.gov"
+    }
+  ],
+  "auth": [],
+  "paths": {
+    "/resource/p2mt-9ige.json": {
+      "get": {
+        "description": "Get recent FMCSA out-of-service carrier records. The dataset does not expose verified city/state fields.",
+        "operationId": "GetRecentOutOfServiceCarriers",
+        "parameters": [
+          {
+            "name": "$limit",
+            "in": "query",
+            "description": "Maximum number of records to return. Use 5 unless the user requests a different count.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 5
+            }
+          },
+          {
+            "name": "$order",
+            "in": "query",
+            "description": "Always use oos_date DESC to retrieve the most recent records first.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "oos_date DESC"
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Always use dot_number,legal_name,dba_name,oos_date,oos_reason,status,rescind_date for this parameter.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "dot_number,legal_name,dba_name,oos_date,oos_reason,status,rescind_date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response containing FMCSA out-of-service carrier records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dot_number": {
+                        "type": "string",
+                        "description": "USDOT number for the carrier."
+                      },
+                      "legal_name": {
+                        "type": "string",
+                        "description": "Carrier legal name."
+                      },
+                      "dba_name": {
+                        "type": "string",
+                        "description": "Carrier DBA name, if available."
+                      },
+                      "oos_date": {
+                        "type": "string",
+                        "description": "Out-of-service order date."
+                      },
+                      "oos_reason": {
+                        "type": "string",
+                        "description": "Reason for the out-of-service order."
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "Carrier status in the OOS dataset."
+                      },
+                      "rescind_date": {
+                        "type": "string",
+                        "description": "Rescind date, if available."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Socrata query parameter."
+          },
+          "404": {
+            "description": "Dataset endpoint not found."
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "components": {
+    "schemes": {}
+  }
+}
